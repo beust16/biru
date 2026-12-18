@@ -251,3 +251,179 @@ function flyHoliday(){const el=document.getElementById('holidayFly');if(!el)retu
 </script>
 </body>
 </html>
+
+/* FOTOĞRAFLAR + BUKET + DİLLERDEN KALP */
+(()=>{
+const photoFiles=[
+"A3B36A19-F1E7-4261-9D0D-598AC80ABF50.jpeg",
+"DED35D2A-0783-413B-BB8D-8AF10C3397AE_7E51B5A4-43A6-4B54-A0DF-FD45A7DB3FBD.jpg",
+"Gemini_Generated_Image.jpeg",
+"IMG-20241231-WA0024.jpg",
+"IMG-20250912-WA0051(1).jpg",
+"IMG-20250920-WA0013.jpg",
+"IMG-20250920-WA0017.jpg",
+"IMG-20250926-WA0138.jpg",
+"IMG_1161.jpeg",
+"IMG_20240725_054119_498.jpg",
+"IMG_20240730_183604_409.jpg",
+"IMG_20241208_154818_428.jpg",
+"IMG_5321.JPG",
+"IMG_7380.jpeg",
+"IMG_7419.jpeg",
+"IMG_7424.jpeg"
+].map(n=>"https://raw.githubusercontent.com/beust16/biru/beust16-patch-1/"+encodeURIComponent(n));
+
+/* Her günlük sayfasına fotoğrafları yerleştir */
+const oldRender=render;
+render=function(direction){
+ oldRender(direction);
+ document.querySelectorAll("#story .photo img").forEach((img,i)=>{
+  img.src=photoFiles[(page*4+i)%photoFiles.length];
+ });
+};
+render();
+
+/* Buket tasarımı */
+const css=`
+#giftBox{position:fixed;inset:0;z-index:99999;display:none;place-items:center;overflow:hidden;background:radial-gradient(ellipse at center,#30143b,#090511 70%,#020207);color:white}
+#giftBox.active{display:grid}
+#giftBox .close{position:absolute;right:18px;top:18px;z-index:10;padding:10px 17px;border:1px solid #d8a6e8;border-radius:25px;background:#160d20;color:white}
+#giftBox h2{position:absolute;top:5%;width:100%;text-align:center;font-size:clamp(32px,7vw,58px);font-weight:normal;text-shadow:0 0 20px #e6a5ff}
+#giftBox .sub{position:absolute;top:16%;width:100%;text-align:center;font:11px Arial;letter-spacing:3px;color:#e7c5f5}
+#giftFlowers{position:relative;width:min(95vw,620px);height:min(70vh,550px);margin-top:65px}
+.gf{position:absolute;width:110px;height:110px;filter:drop-shadow(0 0 14px var(--glow));animation:giftSway 4s ease-in-out infinite}
+.gf i{position:absolute;left:50%;top:50%;width:35px;height:55px;margin:-28px 0 0 -17px;border-radius:80% 20% 65% 35%;background:var(--petal);transform-origin:50% 90%;box-shadow:inset -5px -5px 12px #0005,inset 3px 3px 9px #fff4}
+.gf b{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px;border-radius:50%;background:var(--center);box-shadow:0 0 15px var(--glow)}
+.purple{--petal:#a44bdf;--center:#e7b4ff;--glow:#b65cff;left:10%;top:17%}
+.blue{--petal:#277de0;--center:#a9dfff;--glow:#399bff;right:10%;top:17%}
+.red{--petal:#d52550;--center:#ff9bb1;--glow:#ff315f;left:27%;top:40%;transform:scale(.86)}
+.black{--petal:#28232f;--center:#c6b8d4;--glow:#8e789d;right:27%;top:40%;transform:scale(.86)}
+.lily{--petal:#ffe3ee;--center:#f3c58d;--glow:#ff9fca;left:50%;top:27%;transform:translateX(-50%) scale(1.1)}
+.lily i{width:30px;height:76px;margin:-38px 0 0 -15px;background:linear-gradient(90deg,#eaa0c2,#fff0f6,#e6a0c4)}
+#giftFlowers:before{content:"";position:absolute;left:50%;top:44%;height:43%;width:5px;background:linear-gradient(90deg,#17432d,#64a66b,#17432d)}
+#giftFlowers:after{content:"♡";position:absolute;left:47%;top:78%;font-size:38px;color:#e9b4ff}
+@keyframes giftSway{50%{translate:0 -9px}}
+#giftHeart{position:absolute;inset:0;display:none;place-items:center}
+#giftHeart.active{display:grid}
+#giftHeart canvas{width:min(96vw,760px);height:min(72vh,680px)}
+#giftHeart .caption{position:absolute;top:9%;width:100%;text-align:center;color:#f5c5e6;font:11px Arial;letter-spacing:3px}
+#giftBox .hint{position:absolute;bottom:5%;width:100%;text-align:center;color:#d6b9e2;font:10px Arial;letter-spacing:2px}
+@media(max-width:500px){.gf{scale:.8}#giftFlowers{margin-top:25px}}
+`;
+const style=document.createElement("style");
+style.textContent=css;
+document.head.appendChild(style);
+
+/* Buton */
+const button=document.createElement("button");
+button.className="primary";
+button.textContent="Sana Bir Buket ♡";
+button.style.margin="12px";
+document.getElementById("openBook").after(button);
+
+/* Buket ekranı */
+const box=document.createElement("div");
+box.id="giftBox";
+box.innerHTML=`
+<button class="close">← Siteye dön</button>
+<div id="giftBouquet">
+<h2>LOVE <span style="color:#ed9bc9">♥</span> YOU</h2>
+<div class="sub">BİR TUTAM RENK, BİR SÜRÜ SEVGİ</div>
+<div id="giftFlowers">
+<div class="gf purple" data-n="10"></div>
+<div class="gf blue" data-n="10"></div>
+<div class="gf red" data-n="9"></div>
+<div class="gf black" data-n="9"></div>
+<div class="gf lily" data-n="6"></div>
+</div>
+<div class="hint">SANA ÖZEL HAZIRLANDI ♡</div>
+</div>
+<div id="giftHeart">
+<div class="caption">HER DİLDE AYNI ŞEY: SENİ SEVİYORUM</div>
+<canvas></canvas>
+<div class="hint">TEK BİR KALP · SAYISIZ DİL · AYNI ANLAM ♡</div>
+</div>`;
+document.body.appendChild(box);
+
+box.querySelectorAll(".gf").forEach(f=>{
+ const n=Number(f.dataset.n);
+ for(let i=0;i<n;i++){
+  const p=document.createElement("i");
+  p.style.transform=`rotate(${i*360/n}deg) translateY(-24px)`;
+  f.appendChild(p);
+ }
+ f.appendChild(document.createElement("b"));
+});
+
+/* Çok dilli kalp */
+const words=[
+"I love you","Seni seviyorum","Je t’aime","Te amo","Ich liebe dich",
+"Ti amo","Eu te amo","Я тебя люблю","愛してる","사랑해","我爱你",
+"أحبك","אני אוהב אותך","ฉันรักคุณ","Tôi yêu bạn","Aku cinta kamu",
+"Mahal kita","Nakupenda","Volim te","Te iubesc","Kocham cię",
+"Miluji tě","Szeretlek","Jeg elsker deg","Jag älskar dig",
+"Rakastan sinua","Ik hou van jou","Σ’ αγαπώ","Te dua",
+"Tá grá agam duit","Maite zaitut","Aroha ahau ki a koe",
+"Мен сені сүйемін","Би чамд хайртай","მიყვარხარ",
+"دوستت دارم","Waxaan ku jeclahay","Ngiyakuthanda"
+];
+const canvas=box.querySelector("canvas"),ctx=canvas.getContext("2d");
+let dots=[],raf=0,started=0,timer=0;
+function buildHeart(){
+ const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
+ canvas.width=w*dpr;canvas.height=h*dpr;
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ dots=[];
+ const size=Math.min(w,h)*.43;
+ for(let y=-1;y<=1;y+=.065)for(let x=-1.05;x<=1.05;x+=.065){
+  const xx=x*17,yy=y*17;
+  if(Math.pow(xx*xx+yy*yy-1,3)-xx*xx*yy*yy*yy<=0){
+   dots.push({x:w/2+x*size,y:h/2+y*size,
+    word:words[Math.floor(Math.random()*words.length)],
+    phase:Math.random()*6.28,size:8+Math.random()*4});
+  }
+ }
+}
+function draw(now){
+ const w=canvas.clientWidth,h=canvas.clientHeight,t=(now-started)/1000;
+ ctx.clearRect(0,0,w,h);
+ dots.forEach((p,i)=>{
+  const pulse=1+.025*Math.sin(t*2+p.phase);
+  ctx.save();
+  ctx.globalAlpha=.7+.3*Math.sin(t*2+p.phase);
+  ctx.translate(w/2+(p.x-w/2)*pulse,h/2+(p.y-h/2)*pulse);
+  ctx.font=p.size+"px Georgia";
+  ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.fillStyle=i%3===0?"#ffe3f4":i%2===0?"#e8a8d0":"#c98cbd";
+  ctx.shadowColor="#ff8ed4";ctx.shadowBlur=12;
+  ctx.fillText(p.word,0,0);ctx.restore();
+ });
+ if(box.classList.contains("active")&&box.querySelector("#giftHeart").classList.contains("active"))
+  raf=requestAnimationFrame(draw);
+}
+function closeGift(){
+ clearTimeout(timer);cancelAnimationFrame(raf);
+ box.classList.remove("active");
+ box.querySelector("#giftHeart").classList.remove("active");
+ box.querySelector("#giftBouquet").style.opacity="1";
+}
+button.onclick=()=>{
+ closeGift();
+ box.classList.add("active");
+ timer=setTimeout(()=>{
+  box.querySelector("#giftBouquet").style.opacity="0";
+  box.querySelector("#giftHeart").classList.add("active");
+  buildHeart();started=performance.now();
+  raf=requestAnimationFrame(draw);
+ },12000);
+};
+box.querySelector(".close").onclick=closeGift;
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape")closeGift();
+});
+window.addEventListener("resize",()=>{
+ if(box.querySelector("#giftHeart").classList.contains("active")){
+  buildHeart();started=performance.now();
+ }
+});
+})();
