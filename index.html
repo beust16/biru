@@ -274,7 +274,142 @@ function flyHoliday(){const el=document.getElementById('holidayFly');if(!el)retu
 .loveBtn{margin:12px;padding:13px 22px;border:1px solid #e8baff;border-radius:30px;background:#61377c;color:white;font-size:16px}
 </style>
 
-<!-- Sayfanın en altındaki çiçek butonu -->
+<!-- ÇİÇEK BUKETİ VE ŞANS ÇARKI -->
+<style>
+#loveGift {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:999999;
+  background:radial-gradient(circle,#42204f,#090511 75%);
+  color:white;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+  overflow:auto;
+  padding:30px 10px;
+}
+#loveGift.show {display:flex}
+#loveGift h2 {
+  font:italic 42px Georgia;
+  color:#f5d4ff;
+  text-shadow:0 0 20px #d68aff;
+}
+.closeGift {
+  position:absolute;
+  top:20px;
+  right:20px;
+  background:#30183d;
+  color:white;
+  border:1px solid #e5baff;
+  border-radius:25px;
+  padding:12px 18px;
+}
+#loveFlowers {
+  position:relative;
+  width:min(95vw,550px);
+  height:440px;
+}
+.lf {
+  position:absolute;
+  width:105px;
+  height:105px;
+  animation:lfSway 3s ease-in-out infinite;
+}
+.lf i {
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:34px;
+  height:55px;
+  margin:-28px 0 0 -17px;
+  border-radius:80% 20% 65% 35%;
+  background:var(--p);
+  transform-origin:50% 90%;
+  box-shadow:inset -5px -5px 12px #0005;
+}
+.lf b {
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:22px;
+  height:22px;
+  margin:-11px;
+  border-radius:50%;
+  background:var(--c);
+}
+.purple {--p:#a44bdf;--c:#e7b4ff;left:8%;top:12%}
+.blue {--p:#277de0;--c:#a9dfff;right:8%;top:12%}
+.red {--p:#d52550;--c:#ff9bb1;left:25%;top:40%}
+.black {--p:#28232f;--c:#c6b8d4;right:25%;top:40%}
+.lily {
+  --p:#ffe3ee;
+  --c:#f3c58d;
+  left:50%;
+  top:23%;
+  transform:translateX(-50%);
+}
+.lily i {
+  height:75px;
+  width:28px;
+  margin:-38px 0 0 -14px;
+  background:linear-gradient(90deg,#eaa0c2,#fff,#e6a0c4);
+}
+#loveFlowers:after {
+  content:"♡";
+  position:absolute;
+  left:47%;
+  bottom:0;
+  font-size:45px;
+  color:#e8b4ff;
+}
+@keyframes lfSway {
+  50% {translate:0 -9px}
+}
+#loveWheel {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:999998;
+  background:#10091b;
+  color:white;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+}
+#loveWheel.show {display:flex}
+#loveDisc {
+  width:min(75vw,320px);
+  aspect-ratio:1;
+  border-radius:50%;
+  border:7px solid white;
+  background:conic-gradient(
+    #a44bdf 0 45deg,
+    #277de0 45deg 90deg,
+    #d52550 90deg 135deg,
+    #28232f 135deg 180deg,
+    #a44bdf 180deg 225deg,
+    #277de0 225deg 270deg,
+    #d52550 270deg 315deg,
+    #64427d 315deg
+  );
+  transition:transform 5s cubic-bezier(.12,.75,.12,1);
+  box-shadow:0 0 25px #c78cff;
+}
+#loveResult {margin:20px;font-size:20px;color:#f5c5ff}
+.loveBtn {
+  margin:12px;
+  padding:13px 22px;
+  border:1px solid #e8baff;
+  border-radius:30px;
+  background:#61377c;
+  color:white;
+  font-size:16px;
+}
+</style>
+
 <section style="padding:65px 15px;text-align:center;background:linear-gradient(180deg,#160e24,#291536);color:white">
   <div style="font-size:35px">♡ ✦ ♡</div>
   <h2 style="font:italic 35px Georgia">Sana Küçük Bir Sürpriz</h2>
@@ -284,72 +419,89 @@ function flyHoliday(){const el=document.getElementById('holidayFly');if(!el)retu
 </section>
 
 <div id="loveGift">
- <button class="closeGift" onclick="closeLove()">Siteye dön ←</button>
- <h2>LOVE YOU ♡</h2>
- <p>Bir tutam renk, bir sürü sevgi</p>
- <div id="loveFlowers">
-  <div class="lf purple" data-n="10"></div>
-  <div class="lf blue" data-n="10"></div>
-  <div class="lf red" data-n="9"></div>
-  <div class="lf black" data-n="9"></div>
-  <div class="lf lily" data-n="7"></div>
- </div>
- <p>Her çiçek sana, her yaprak bir anımıza... ♡</p>
+  <button class="closeGift" onclick="closeLove()">Siteye dön ←</button>
+  <h2>LOVE YOU ♡</h2>
+  <p>Bir tutam renk, bir sürü sevgi</p>
+
+  <div id="loveFlowers">
+    <div class="lf purple" data-n="10"></div>
+    <div class="lf blue" data-n="10"></div>
+    <div class="lf red" data-n="9"></div>
+    <div class="lf black" data-n="9"></div>
+    <div class="lf lily" data-n="7"></div>
+  </div>
+
+  <p>Her çiçek sana, her yaprak bir anımıza... ♡</p>
 </div>
 
 <div id="loveWheel">
- <button class="closeGift" onclick="closeLove()">Siteye dön ←</button>
- <h2>Şans Çarkımız ♡</h2>
- <div style="font-size:25px;margin:10px">▼</div>
- <div id="loveDisc"></div>
- <button class="loveBtn" onclick="spinLove()">Çevir ✦</button>
- <div id="loveResult">Şansını dene ♡</div>
+  <button class="closeGift" onclick="closeLove()">Siteye dön ←</button>
+  <h2>Şans Çarkımız ♡</h2>
+  <div style="font-size:25px;margin:10px">▼</div>
+  <div id="loveDisc"></div>
+  <button class="loveBtn" onclick="spinLove()">Çevir ✦</button>
+  <div id="loveResult">Şansını dene ♡</div>
 </div>
 
 <script>
 (function(){
- const flowers=document.querySelectorAll('#loveFlowers .lf');
- flowers.forEach(f=>{
-  for(let i=0;i<Number(f.dataset.n);i++){
-   const p=document.createElement('i');
-   p.style.transform=`rotate(${i*360/Number(f.dataset.n)}deg) translateY(-24px)`;
-   f.appendChild(p);
-  }
-  f.appendChild(document.createElement('b'));
- });
+  const flowers=document.querySelectorAll('#loveFlowers .lf');
 
- window.openLoveGift=function(){
-  closeLove();
-  document.getElementById('loveGift').classList.add('show');
- };
- window.openLoveWheel=function(){
-  closeLove();
-  document.getElementById('loveWheel').classList.add('show');
- };
- window.closeLove=function(){
-  document.getElementById('loveGift').classList.remove('show');
-  document.getElementById('loveWheel').classList.remove('show');
- };
- let rotation=0,busy=false;
- const prizes=['Öpücük ♡','Sarılma','Film gecesi','Kahve','Dans','Oyun','Sürpriz','Seni seviyorum'];
- window.spinLove=function(){
-  if(busy)return;
-  busy=true;
-  const index=Math.floor(Math.random()*prizes.length);
-  rotation+=1800+Math.random()*360;
-  const disc=document.getElementById('loveDisc');
-  disc.style.transform=`rotate(${rotation}deg)`;
-  document.getElementById('loveResult').textContent='Çark dönüyor...';
-  setTimeout(()=>{
-   document.getElementById('loveResult').textContent=prizes[index]+' ♡';
-   busy=false;
-  },5100);
- };
- document.addEventListener('keydown',e=>{
-  if(e.key==='Escape')closeLove();
- });
+  flowers.forEach(f=>{
+    const n=Number(f.dataset.n);
+    for(let i=0;i<n;i++){
+      const p=document.createElement('i');
+      p.style.transform=`rotate(${i*360/n}deg) translateY(-24px)`;
+      f.appendChild(p);
+    }
+    f.appendChild(document.createElement('b'));
+  });
+
+  window.openLoveGift=function(){
+    closeLove();
+    document.getElementById('loveGift').classList.add('show');
+  };
+
+  window.openLoveWheel=function(){
+    closeLove();
+    document.getElementById('loveWheel').classList.add('show');
+  };
+
+  window.closeLove=function(){
+    document.getElementById('loveGift').classList.remove('show');
+    document.getElementById('loveWheel').classList.remove('show');
+  };
+
+  let rotation=0;
+  let busy=false;
+
+  const prizes=[
+    'Öpücük ♡','Sarılma','Film gecesi','Kahve',
+    'Dans','Oyun','Sürpriz','Seni seviyorum'
+  ];
+
+  window.spinLove=function(){
+    if(busy)return;
+    busy=true;
+
+    const index=Math.floor(Math.random()*prizes.length);
+    rotation+=1800+Math.random()*360;
+
+    const disc=document.getElementById('loveDisc');
+    disc.style.transform=`rotate(${rotation}deg)`;
+
+    document.getElementById('loveResult').textContent='Çark dönüyor...';
+
+    setTimeout(()=>{
+      document.getElementById('loveResult').textContent=prizes[index]+' ♡';
+      busy=false;
+    },5100);
+  };
+
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape')closeLove();
+  });
 })();
 </script>
-.lf{position:absolute;width:105px;height:105px;animation:lfSway 3s ease-in-out infinite}
 </body>
 </html>
