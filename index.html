@@ -24,19 +24,61 @@
 .top-bulb{position:absolute;top:22px;width:12px;height:19px;border-radius:50% 50% 45% 45%;box-shadow:0 0 9px 3px currentColor,0 0 22px 5px currentColor;animation:lightPulse 1.8s ease-in-out infinite}
 .b1{left:4%;color:#c9a6ff;background:#c9a6ff}.b2{left:13%;color:#75cfff;background:#75cfff}.b3{left:22%;color:#ff9fc9;background:#ff9fc9}.b4{left:31%;color:#ffe59a;background:#ffe59a}.b5{left:40%;color:#a9f0d0;background:#a9f0d0}.b6{left:49%;color:#c9a6ff;background:#c9a6ff}.b7{left:58%;color:#75cfff;background:#75cfff}.b8{left:67%;color:#ff9fc9;background:#ff9fc9}.b9{left:76%;color:#ffe59a;background:#ffe59a}.b10{left:85%;color:#a9f0d0;background:#a9f0d0}.b11{left:92%;color:#c9a6ff;background:#c9a6ff}.b12{left:98%;color:#75cfff;background:#75cfff}
 @keyframes lightPulse{0%,100%{opacity:.65;transform:scale(.9)}50%{opacity:1;transform:scale(1.12)}}
-#gate{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 50% 18%,rgba(113,80,255,.24),transparent 27%),linear-gradient(145deg,#02030a,#0b0720 50%,#03040b);transition:opacity .8s,visibility .8s}
+
+/* ŞİFRE EKRANI (FOTOĞRAFA UYARLANMIŞ) */
+#gate{
+  position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px 16px 86px;
+  background:
+    linear-gradient(180deg,rgba(8,5,24,.22),rgba(7,4,20,.58)),
+    url('gate-bg.png') center/cover no-repeat,
+    radial-gradient(circle at 50% 18%,rgba(113,80,255,.24),transparent 27%),linear-gradient(145deg,#02030a,#0b0720 50%,#03040b);
+  transition:opacity .8s,visibility .8s
+}
 #gate.hide{opacity:0;visibility:hidden}
-.gate-content{position:relative;z-index:2;width:min(450px,92vw);padding:42px 34px 31px;text-align:center;border:1px solid rgba(164,139,255,.4);border-radius:30px;background:linear-gradient(145deg,rgba(18,14,49,.91),rgba(5,9,29,.95));backdrop-filter:blur(18px)}
-.gate-mark{width:78px;height:78px;margin:-67px auto 17px;border:1px solid rgba(190,168,255,.75);border-radius:50%;display:grid;place-items:center;font:42px Arial;color:#e7dcff;background:radial-gradient(circle at 35% 28%,#fff,#d6c4ff 13%,#8055e8 37%,#2d1a68 75%)}
-.eyebrow{letter-spacing:.34em;font-size:11px;color:#aaa9d8;text-transform:uppercase}
-.gate-content h1{font:italic 400 clamp(58px,12vw,84px)/.95 'Brush Script MT','Segoe Script',cursive;margin:15px 0 13px;color:#f1ebff}
-.gate-counts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(390px,100%);margin:0 auto 20px}
-.gate-count{padding:11px 8px;border:1px solid rgba(145,125,226,.24);border-radius:15px;background:rgba(18,14,49,.48)}
-.gate-count span{display:block;color:#a98cff;font-size:17px}.gate-count b{display:block;margin-top:3px;color:#ddd8f6;font-size:13px;font-weight:500}.gate-count small{display:block;margin-top:5px;color:#817ba5;font-size:8px;letter-spacing:.16em}
-.password-wrap{width:min(350px,100%);margin:auto}.password-wrap input{width:100%;padding:15px 18px;border-radius:14px;border:1px solid rgba(145,125,226,.42);background:rgba(2,5,17,.78);color:#fff;text-align:center;font-size:17px;outline:none}
-.password-wrap input.bad{animation:shake .35s}@keyframes shake{25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+#gate:not(.hide) ~ .top-lights,#gate:not(.hide) ~ #winterSettings{opacity:0;pointer-events:none}
+.gate-panel{
+  width:min(540px,94vw);padding:24px 26px 20px;border-radius:28px;text-align:center;
+  background:linear-gradient(160deg,rgba(32,16,74,.62),rgba(13,9,38,.74));
+  border:1.5px solid rgba(226,184,255,.85);
+  box-shadow:0 0 32px rgba(178,108,255,.55),inset 0 0 22px rgba(235,204,255,.22);
+  backdrop-filter:blur(10px)
+}
+.gate-title{
+  font:italic 400 clamp(44px,8.5vw,66px)/1 'Brush Script MT','Segoe Script',cursive;
+  color:#fbf4ff;margin:0 0 16px;text-shadow:0 0 18px rgba(215,145,255,.95)
+}
+.gate-input-box{
+  display:flex;align-items:center;gap:10px;padding:4px 14px;border-radius:16px;
+  background:rgba(16,11,38,.82);border:1px solid rgba(216,182,255,.65)
+}
+.gate-input-box input{
+  flex:1;border:0;background:transparent;color:#fff;padding:12px 6px;font-size:16px;outline:none
+}
+.gate-input-box input.bad{animation:shake .35s}
+.eye-btn{border:0;background:transparent;color:#ebd9ff;font-size:18px;padding:6px;line-height:1}
+.gate-open-btn{
+  margin-top:14px;width:100%;padding:13px 22px;border-radius:999px;
+  border:1px solid rgba(247,224,255,.95);color:#fff;font-size:17px;
+  background:linear-gradient(90deg,#7c3aed,#c056f0,#8b5cf6);
+  box-shadow:0 0 26px rgba(192,86,240,.72)
+}
+.gate-cards{
+  position:fixed;left:50%;bottom:20px;transform:translateX(-50%);
+  display:grid;grid-template-columns:repeat(3,minmax(140px,225px));gap:12px;
+  width:min(710px,94vw);z-index:205
+}
+.gate-card{
+  padding:10px 14px;border-radius:16px;text-align:center;
+  background:rgba(20,13,48,.76);border:1px solid rgba(216,180,255,.7);
+  backdrop-filter:blur(10px);box-shadow:0 0 16px rgba(154,96,255,.32)
+}
+.gate-card b{display:block;font-size:14px;color:#f8f1ff;font-weight:600}
+.gate-card small{display:block;margin-top:2px;font-size:12px;color:#dccdff}
+@keyframes shake{25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+@media(max-width:640px){.gate-cards{grid-template-columns:1fr;bottom:10px;gap:7px}#gate{padding-bottom:175px}}
+
 .primary{margin-top:18px;padding:14px 28px;border-radius:14px;border:1px solid #9e8aff;color:#fff;background:linear-gradient(135deg,#6542c4,#2c3f94 58%,#17234d);font-size:17px}
-.err{height:20px;color:#bfaeff;font-size:14px;margin-top:8px}
+.err{height:20px;color:#ffb8f2;font-size:14px;margin-top:8px}
 #main{display:none;position:relative;z-index:3}#main.visible{display:block;animation:appear 1s ease}@keyframes appear{from{opacity:0}to{opacity:1}}
 #intro{min-height:100vh;display:grid;place-items:center;position:relative;padding:80px 20px 90px;text-align:center}
 .introtext h2{font:italic 400 clamp(72px,11vw,150px)/.85 'Brush Script MT','Segoe Script',cursive;margin:17px 0;color:#f0eaff}.introtext h2 span{color:#ad8cff}
@@ -56,7 +98,6 @@
 .p1{left:7px;top:115px;transform:rotate(-7deg)}.p2{right:7px;top:155px;transform:rotate(7deg)}.p3{left:5px;bottom:90px;transform:rotate(5deg)}.p4{right:4px;bottom:52px;transform:rotate(-6deg)}
 .book-controls{display:flex;align-items:center;justify-content:center;gap:28px;margin:22px auto 0}
 .nav{width:48px;height:42px;border-radius:13px;border:1px solid #8171ce;background:linear-gradient(135deg,#3c2c83,#18285b);color:#fff;font-size:24px}
-/* Çark + Yan Liste */
 .wheel-section{position:relative;z-index:10;padding:80px 20px 90px;text-align:center}
 .section-kicker{font-size:11px;letter-spacing:.38em;color:#9185ca;text-transform:uppercase}
 .wheel-section h2,.time-section h2,.final h2{font:400 clamp(48px,7vw,76px) 'Brush Script MT',cursive;margin:12px 0 8px;color:#eee8ff}
@@ -71,7 +112,6 @@
 .prize-list a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:10px;color:#dcd6f7;text-decoration:none;font-size:13px;background:rgba(255,255,255,.04);border:1px solid transparent}
 .prize-list a:hover,.prize-list a.active{background:rgba(158,122,255,.24);border-color:#b895ff;color:#fff}
 .prize-list small{color:#a899e8;font-size:11px}
-/* Zaman & Final */
 .time-section{padding:90px 20px 100px;text-align:center}
 .digits{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:34px auto 25px}
 .digit{min-width:105px;padding:18px 17px;border:1px solid rgba(151,125,255,.42);border-radius:18px;background:linear-gradient(145deg,rgba(28,22,70,.82),rgba(8,15,45,.82))}
@@ -79,8 +119,7 @@
 .final{padding:50px 20px 140px;display:grid;place-items:center}
 .final-card{width:min(850px,94vw);padding:65px 8vw 75px;text-align:center;border:1px solid rgba(142,118,230,.25);border-radius:28px;background:linear-gradient(145deg,rgba(20,14,48,.72),rgba(5,9,28,.72))}
 .final p{white-space:pre-line;color:#c8cee5;font:400 20px/1.75 Georgia,serif;margin:0}
-/* Kış ayarları paneli + Noel Baba */
-#winterSettings{position:fixed;left:14px;bottom:14px;z-index:10050;width:220px;padding:14px;color:#fff;background:rgba(15,10,42,.95);border:1px solid #9c83ed;border-radius:16px;box-shadow:0 8px 30px #0009;backdrop-filter:blur(12px);font:13px Arial}
+#winterSettings{position:fixed;left:14px;bottom:14px;z-index:10050;width:220px;padding:14px;color:#fff;background:rgba(15,10,42,.95);border:1px solid #9c83ed;border-radius:16px;box-shadow:0 8px 30px #0009;backdrop-filter:blur(12px);font:13px Arial;transition:opacity .4s}
 #winterSettings button{width:100%;padding:9px;margin-bottom:10px;border:1px solid #9d86ef;border-radius:10px;background:#38245f;color:#fff}
 #winterSettings input{width:100%;accent-color:#a98aff}
 #winterSettings strong{color:#d5bfff}
@@ -95,26 +134,29 @@
 </head>
 <body>
 <div id="app">
+  <div id="gate">
+    <div class="gate-panel">
+      <h1 class="gate-title">Sadece İkimiz ♡</h1>
+      <div class="gate-input-box">
+        <span>🔒</span>
+        <input id="pass" type="password" placeholder="Şifreni gir..." autocomplete="off">
+        <button id="togglePass" class="eye-btn" type="button" aria-label="Şifreyi göster">👁</button>
+      </div>
+      <button id="unlock" class="gate-open-btn" type="button">♡ Bize özel kapıyı aç ♡</button>
+      <div id="err" class="err"></div>
+    </div>
+
+    <div class="gate-cards">
+      <div class="gate-card"><b id="gateRel">0 gün</b><small>Birlikte ♡</small></div>
+      <div class="gate-card"><b id="gateNY">0 gün</b><small>Yılbaşı'na kalan ♡</small></div>
+      <div class="gate-card"><b>Sen ve ben,</b><small>her zaman ♡</small></div>
+    </div>
+  </div>
+
   <div class="top-lights" aria-hidden="true"><span class="wire"></span><i class="top-bulb b1"></i><i class="top-bulb b2"></i><i class="top-bulb b3"></i><i class="top-bulb b4"></i><i class="top-bulb b5"></i><i class="top-bulb b6"></i><i class="top-bulb b7"></i><i class="top-bulb b8"></i><i class="top-bulb b9"></i><i class="top-bulb b10"></i><i class="top-bulb b11"></i><i class="top-bulb b12"></i></div>
   <div id="sky"><div class="stars"></div><div class="moon"></div><div class="halo h1"></div><div class="halo h2"></div><div class="ground"></div></div>
   <div class="heart-field" aria-hidden="true"><i>♡</i><i>♡</i><i>♡</i><i>♡</i><i>♡</i><i>♡</i><i>♡</i></div>
   <div id="snow"></div><div id="snowFront"></div>
-
-  <div id="gate">
-    <div class="gate-content">
-      <div class="gate-mark">♡</div>
-      <div class="eyebrow">2026 · 2027 · BİZE AİT</div>
-      <h1>Sadece İkimiz</h1>
-      <p>Bazı hikâyeler anlatılmaz.<br><strong>Sayfaları çevrilerek hatırlanır.</strong></p>
-      <div class="gate-counts">
-        <div class="gate-count"><span>♡</span><b id="gateRel">0 gün · 0 saat · 0 dakika · 0 saniye</b><small>BİZİM HİKÂYEMİZ</small></div>
-        <div class="gate-count"><span>✦</span><b id="gateNY">0 gün · 0 saat · 0 dakika · 0 saniye</b><small>YILBAŞINA KALAN</small></div>
-      </div>
-      <div class="password-wrap"><input id="pass" type="password" placeholder="günlüğün anahtarı" autocomplete="off"></div>
-      <button id="unlock" class="primary" type="button">Günlüğü Aç <b>♡</b></button>
-      <div id="err" class="err"></div>
-    </div>
-  </div>
 
   <main id="main">
     <section id="intro">
@@ -225,8 +267,9 @@ document.getElementById('closePhoto').onclick=()=>backdrop.classList.remove('sho
 document.getElementById('finalText').textContent=finalText;
 document.getElementById('openBook').onclick=()=>document.getElementById('diaryScene').scrollIntoView({behavior:'smooth'});
 
-// Şifre
-const pass=document.getElementById('pass'),err=document.getElementById('err'),gate=document.getElementById('gate'),main=document.getElementById('main');
+// Şifre + Göster/Gizle
+const pass=document.getElementById('pass'),err=document.getElementById('err'),gate=document.getElementById('gate'),main=document.getElementById('main'),togglePass=document.getElementById('togglePass');
+togglePass.onclick=()=>{const hide=pass.type==='password';pass.type=hide?'text':'password';togglePass.textContent=hide?'🙈':'👁';};
 function tryUnlock(){
   if(pass.value.trim()==='birupoposu123'){
     gate.classList.add('hide');main.classList.add('visible');showVisitor();
@@ -244,27 +287,18 @@ function tick(){
   const now=new Date(),diff=Math.max(0,now-startDate);
   const d=Math.floor(diff/86400000),h=Math.floor(diff/3600000)%24,m=Math.floor(diff/60000)%60,s=Math.floor(diff/1000)%60;
   document.getElementById('days').textContent=d;document.getElementById('hours').textContent=h;document.getElementById('mins').textContent=m;document.getElementById('secs').textContent=s;
-  document.getElementById('gateRel').textContent=`${d} gün · ${h} saat · ${m} dakika · ${s} saniye`;
+  document.getElementById('gateRel').textContent=`${d} gün`;
   const ny=new Date(now.getFullYear()+1,0,1)-now;
   const nd=Math.floor(ny/86400000),nh=Math.floor(ny/3600000)%24,nm=Math.floor(ny/60000)%60,ns=Math.floor(ny/1000)%60;
-  document.getElementById('gateNY').textContent=`${nd} gün · ${nh} saat · ${nm} dakika · ${ns} saniye`;
+  document.getElementById('gateNY').textContent=`${nd} gün`;
   document.getElementById('newyear').textContent=`Yeni yıla ${nd}g ${nh}s ${nm}d ${ns}sn`;
 }
 tick();setInterval(tick,1000);
 
-// Noel Baba & Kar (0-300)
+// Noel Baba & Kar
 let santaEnabled=true;
-function showVisitor(){
-  if(!santaEnabled)return;
-  const v=document.getElementById('winterVisitor');
-  v.classList.add('show');
-  setTimeout(()=>v.classList.remove('show'),4500);
-}
-document.getElementById('santaToggle').onclick=function(){
-  santaEnabled=!santaEnabled;
-  this.textContent=santaEnabled?'🎅 Noel Baba: Açık':'🎅 Noel Baba: Kapalı';
-  if(!santaEnabled)document.getElementById('winterVisitor').classList.remove('show');
-};
+function showVisitor(){if(!santaEnabled)return;const v=document.getElementById('winterVisitor');v.classList.add('show');setTimeout(()=>v.classList.remove('show'),4500);}
+document.getElementById('santaToggle').onclick=function(){santaEnabled=!santaEnabled;this.textContent=santaEnabled?'🎅 Noel Baba: Açık':'🎅 Noel Baba: Kapalı';if(!santaEnabled)document.getElementById('winterVisitor').classList.remove('show');};
 const range=document.getElementById('snowRange'),value=document.getElementById('snowValue');
 function makeSnow(amount){
   const layer=document.getElementById('snow');layer.innerHTML='';
@@ -283,58 +317,27 @@ function makeSnow(amount){
 range.addEventListener('input',()=>{const a=Number(range.value);value.textContent=a;makeSnow(a);});
 makeSnow(130);
 
-// 25 Ödüllü Çark + Yan Liste + Özel Linkler
+// 25 Ödüllü Çark
 const prizes=[
-  {label:'💋 Öpücük hakkı',url:'#odul-1-opucuk'},
-  {label:'🫂 Sarılma hakkı',url:'#odul-2-sarilma'},
-  {label:'🎬 Film seçme hakkı',url:'#odul-3-film'},
-  {label:'🎮 Oyun seçme hakkı',url:'#odul-4-oyun'},
-  {label:'🍽️ Yemek seçme hakkı',url:'#odul-5-yemek'},
-  {label:'🥤 İçecek seçme hakkı',url:'#odul-6-icecek'},
-  {label:'🛍️ Alışveriş hakkı',url:'#odul-7-alisveris'},
-  {label:'📅 Buluşma ayarlama hakkı',url:'#odul-8-bulusma'},
-  {label:'🤗 Kucaklaşma hakkı',url:'#odul-9-kucaklasma'},
-  {label:'🎁 Sürpriz hediye hakkı',url:'#odul-10-hediye'},
-  {label:'🍰 Tatlı seçme hakkı',url:'#odul-11-tatli'},
-  {label:'🎵 Şarkı seçme hakkı',url:'#odul-12-sarki'},
-  {label:'🌹 Romantik aktivite hakkı',url:'#odul-13-romantik'},
-  {label:'🎲 Etkinlik seçme hakkı',url:'#odul-14-etkinlik'},
-  {label:'😏 Yavşaklık hakkı',url:'#odul-15-yavsaklik'},
-  {label:'📸 Birlikte fotoğraf hakkı',url:'#odul-16-fotograf'},
-  {label:'❤️ Bir dilek hakkı',url:'#odul-17-dilek'},
-  {label:'🧸 Şımartılma hakkı',url:'#odul-18-simartilma'},
-  {label:'🎀 Gizemli kutu hakkı',url:'#odul-19-gizemli-kutu'},
-  {label:'🔄 Tekrar çevirme hakkı',url:'#odul-20-tekrar'},
-  {label:"👋 Biru'ya özel tokat",url:'#odul-21-biru-tokat'},
-  {label:'😏 Pandik atma hakkı',url:'#odul-22-pandik'},
-  {label:'👉 Göbeği elleme hakkı',url:'#odul-23-gobek-elleme'},
-  {label:'💋 Göbeği öpme hakkı',url:'#odul-24-gobek-opme'},
-  {label:'🎯 Karşılıklı izinle seçilen yere dokunma hakkı',url:'#odul-25-izinli-dokunus'}
+  {label:'💋 Öpücük hakkı',url:'#odul-1-opucuk'},{label:'🫂 Sarılma hakkı',url:'#odul-2-sarilma'},{label:'🎬 Film seçme hakkı',url:'#odul-3-film'},{label:'🎮 Oyun seçme hakkı',url:'#odul-4-oyun'},{label:'🍽️ Yemek seçme hakkı',url:'#odul-5-yemek'},
+  {label:'🥤 İçecek seçme hakkı',url:'#odul-6-icecek'},{label:'🛍️ Alışveriş hakkı',url:'#odul-7-alisveris'},{label:'📅 Buluşma ayarlama hakkı',url:'#odul-8-bulusma'},{label:'🤗 Kucaklaşma hakkı',url:'#odul-9-kucaklasma'},{label:'🎁 Sürpriz hediye hakkı',url:'#odul-10-hediye'},
+  {label:'🍰 Tatlı seçme hakkı',url:'#odul-11-tatli'},{label:'🎵 Şarkı seçme hakkı',url:'#odul-12-sarki'},{label:'🌹 Romantik aktivite hakkı',url:'#odul-13-romantik'},{label:'🎲 Etkinlik seçme hakkı',url:'#odul-14-etkinlik'},{label:'😏 Yavşaklık hakkı',url:'#odul-15-yavsaklik'},
+  {label:'📸 Birlikte fotoğraf hakkı',url:'#odul-16-fotograf'},{label:'❤️ Bir dilek hakkı',url:'#odul-17-dilek'},{label:'🧸 Şımartılma hakkı',url:'#odul-18-simartilma'},{label:'🎀 Gizemli kutu hakkı',url:'#odul-19-gizemli-kutu'},{label:'🔄 Tekrar çevirme hakkı',url:'#odul-20-tekrar'},
+  {label:"👋 Biru'ya özel tokat",url:'#odul-21-biru-tokat'},{label:'😏 Pandik atma hakkı',url:'#odul-22-pandik'},{label:'👉 Göbeği elleme hakkı',url:'#odul-23-gobek-elleme'},{label:'💋 Göbeği öpme hakkı',url:'#odul-24-gobek-opme'},{label:'🎯 Karşılıklı izinle seçilen yere dokunma hakkı',url:'#odul-25-izinli-dokunus'}
 ];
 const prizeListEl=document.getElementById('prizeList'),prizeLinkBox=document.getElementById('prizeLinkBox');
 const canvas=document.getElementById('wheelCanvas'),ctx=canvas.getContext('2d'),res=document.getElementById('loveResult');
 const palette=['#7e3ff2','#2369c9','#c82856','#282038','#593678'];
-
 function renderPrizeList(){
   prizeListEl.innerHTML=prizes.map((p,i)=>`<li><a href="${p.url}" data-idx="${i}"><span>${i+1}. ${p.label}</span><small>Link</small></a></li>`).join('');
-  prizeListEl.querySelectorAll('a').forEach(a=>{
-    a.onclick=e=>{
-      e.preventDefault();
-      const idx=Number(a.dataset.idx);
-      highlightPrize(idx);
-      history.replaceState(null,'',prizes[idx].url);
-    };
-  });
+  prizeListEl.querySelectorAll('a').forEach(a=>{a.onclick=e=>{e.preventDefault();const idx=Number(a.dataset.idx);highlightPrize(idx);history.replaceState(null,'',prizes[idx].url);};});
 }
 renderPrizeList();
-
 function highlightPrize(idx){
   prizeListEl.querySelectorAll('a').forEach((a,i)=>a.classList.toggle('active',i===idx));
-  const p=prizes[idx];
-  const fullUrl=`${location.origin}${location.pathname}${p.url}`;
+  const p=prizes[idx],fullUrl=`${location.origin}${location.pathname}${p.url}`;
   prizeLinkBox.innerHTML=`Özel link: <a href="${p.url}" style="color:#ffd6f0">${fullUrl}</a>`;
 }
-
 function drawWheel(){
   const n=prizes.length,arc=(Math.PI*2)/n,r=canvas.width/2;
   ctx.clearRect(0,0,canvas.width,canvas.height);
@@ -349,11 +352,9 @@ function drawWheel(){
     ctx.restore();
   });
   ctx.beginPath();ctx.arc(r,r,42,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();
-  ctx.fillStyle='#6c3fa8';ctx.font='bold 28px Arial';ctx.textAlign='center';ctx.textBaseline='middle';
-  ctx.fillText('♡',r,r+2);
+  ctx.fillStyle='#6c3fa8';ctx.font='bold 28px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('♡',r,r+2);
 }
 drawWheel();
-
 let rot=0,spinning=false;
 document.getElementById('spinBtn').onclick=()=>{
   if(spinning)return;spinning=true;
@@ -362,12 +363,7 @@ document.getElementById('spinBtn').onclick=()=>{
   rot+=1800+((target-rot%360+360)%360);
   canvas.style.transform=`rotate(${rot}deg)`;
   res.textContent='Şansın belirleniyor... ♡';
-  setTimeout(()=>{
-    res.textContent=`${prizes[idx].label} ♡`;
-    highlightPrize(idx);
-    history.replaceState(null,'',prizes[idx].url);
-    spinning=false;
-  },5250);
+  setTimeout(()=>{res.textContent=`${prizes[idx].label} ♡`;highlightPrize(idx);history.replaceState(null,'',prizes[idx].url);spinning=false;},5250);
 };
 </script>
 </body>
