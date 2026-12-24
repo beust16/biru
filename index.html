@@ -7,8 +7,8 @@
 <title>Sadece İkimiz ♡</title>
 <style>
 :root{--bg:#05030f;--deep:#0a0620;--purple:#8f6cff;--violet:#b895ff;--blue:#64c8ff;--ice:#dceaff;--paper:#eee5d1;--ink:#32293c}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#fff;font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}button,input{font:inherit}button{cursor:pointer}
-#app{min-height:100vh;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 15%,rgba(111,73,255,.2),transparent 25%),radial-gradient(circle at 15% 60%,rgba(58,154,255,.11),transparent 28%),radial-gradient(circle at 85% 72%,rgba(176,73,255,.12),transparent 30%),linear-gradient(145deg,#03030b,#0b0820 45%,#03040d)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}body{margin:0;background:var(--bg);color:#fff;font-family:Georgia,'Times New Roman',serif;overflow-x:clip}button,input{font:inherit}button{cursor:pointer}
+#app{min-height:100vh;position:relative;overflow:clip;background:radial-gradient(circle at 50% 15%,rgba(111,73,255,.2),transparent 25%),radial-gradient(circle at 15% 60%,rgba(58,154,255,.11),transparent 28%),radial-gradient(circle at 85% 72%,rgba(176,73,255,.12),transparent 30%),linear-gradient(145deg,#03030b,#0b0820 45%,#03040d)}
 #sky{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at 50% 18%,rgba(116,91,255,.2),transparent 23%),linear-gradient(#111033,#07091e 65%,#03040d)}
 .stars{position:absolute;inset:0;opacity:.5;background-image:radial-gradient(circle,#fff 0 1px,transparent 1.6px);background-size:93px 79px}
 .moon{position:absolute;right:11%;top:8%;width:118px;height:118px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff,#e8f2ff 50%,#b7caff 100%);box-shadow:0 0 45px rgba(201,225,255,.55),0 0 110px rgba(120,91,255,.28)}
@@ -16,10 +16,19 @@
 .ground{position:absolute;left:-10%;right:-10%;bottom:-22%;height:42%;border-radius:50% 50% 0 0;background:radial-gradient(ellipse at 50% 0,rgba(226,236,255,.23),rgba(92,104,145,.14) 35%,transparent 72%);filter:blur(6px)}
 #snow,#snowFront{position:fixed;inset:0;pointer-events:none}#snow{z-index:20}#snowFront{z-index:70;overflow:hidden}
 .flake{position:absolute;border-radius:50%;background:#fff;box-shadow:0 0 10px #cfe4ff;animation:fall linear infinite}@keyframes fall{to{transform:translate3d(var(--drift),112vh,0) rotate(360deg)}}
-.heart-field{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
-.heart-field i{position:absolute;color:transparent;-webkit-text-stroke:2px rgba(145,98,255,.25);font-family:Arial,sans-serif;font-style:normal;font-size:clamp(55px,9vw,135px);opacity:.42;animation:heartfloat 8s ease-in-out infinite}
-.heart-field i:nth-child(1){left:2%;top:22%}.heart-field i:nth-child(2){right:5%;top:34%;font-size:80px}.heart-field i:nth-child(3){left:12%;bottom:17%;font-size:65px}.heart-field i:nth-child(4){right:14%;bottom:25%;font-size:120px}.heart-field i:nth-child(5){left:43%;top:13%;font-size:48px;opacity:.25}.heart-field i:nth-child(6){right:32%;bottom:8%;font-size:58px}.heart-field i:nth-child(7){left:47%;bottom:18%;font-size:40px}
-@keyframes heartfloat{50%{transform:translateY(-16px) rotate(3deg);opacity:.58}}
+
+/* Dışardaki kalpler düzeltildi: ekran içinde, taşmasız ve katmanlı */
+.heart-field{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden;contain:layout style}
+.heart-field i{position:absolute;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(168,128,255,.32);font-family:Arial,sans-serif;font-style:normal;font-size:clamp(42px,7vw,108px);opacity:.45;animation:heartfloat 8s ease-in-out infinite;will-change:transform,opacity}
+.heart-field i:nth-child(1){left:4%;top:20%}
+.heart-field i:nth-child(2){right:6%;top:30%;font-size:clamp(44px,6vw,78px)}
+.heart-field i:nth-child(3){left:11%;bottom:14%;font-size:clamp(38px,5vw,64px)}
+.heart-field i:nth-child(4){right:12%;bottom:18%;font-size:clamp(56px,8vw,104px)}
+.heart-field i:nth-child(5){left:42%;top:14%;font-size:46px;opacity:.28}
+.heart-field i:nth-child(6){right:30%;bottom:9%;font-size:54px}
+.heart-field i:nth-child(7){left:46%;bottom:16%;font-size:40px}
+@keyframes heartfloat{0%,100%{transform:translateY(0) rotate(0deg);opacity:.42}50%{transform:translateY(-14px) rotate(3deg);opacity:.62}}
+
 .top-lights{position:fixed;top:0;left:0;right:0;height:78px;z-index:80;pointer-events:none}.top-lights .wire{position:absolute;left:-2%;right:-2%;top:18px;height:44px;border-top:2px solid rgba(40,34,58,.9);border-radius:50%}
 .top-bulb{position:absolute;top:22px;width:12px;height:19px;border-radius:50% 50% 45% 45%;box-shadow:0 0 9px 3px currentColor,0 0 22px 5px currentColor;animation:lightPulse 1.8s ease-in-out infinite}
 .b1{left:4%;color:#c9a6ff;background:#c9a6ff}.b2{left:13%;color:#75cfff;background:#75cfff}.b3{left:22%;color:#ff9fc9;background:#ff9fc9}.b4{left:31%;color:#ffe59a;background:#ffe59a}.b5{left:40%;color:#a9f0d0;background:#a9f0d0}.b6{left:49%;color:#c9a6ff;background:#c9a6ff}.b7{left:58%;color:#75cfff;background:#75cfff}.b8{left:67%;color:#ff9fc9;background:#ff9fc9}.b9{left:76%;color:#ffe59a;background:#ffe59a}.b10{left:85%;color:#a9f0d0;background:#a9f0d0}.b11{left:92%;color:#c9a6ff;background:#c9a6ff}.b12{left:98%;color:#75cfff;background:#75cfff}
@@ -56,7 +65,6 @@
 .p1{left:7px;top:115px;transform:rotate(-7deg)}.p2{right:7px;top:155px;transform:rotate(7deg)}.p3{left:5px;bottom:90px;transform:rotate(5deg)}.p4{right:4px;bottom:52px;transform:rotate(-6deg)}
 .book-controls{display:flex;align-items:center;justify-content:center;gap:28px;margin:22px auto 0}
 .nav{width:48px;height:42px;border-radius:13px;border:1px solid #8171ce;background:linear-gradient(135deg,#3c2c83,#18285b);color:#fff;font-size:24px}
-/* Çark + Yan Liste */
 .wheel-section{position:relative;z-index:10;padding:80px 20px 90px;text-align:center}
 .section-kicker{font-size:11px;letter-spacing:.38em;color:#9185ca;text-transform:uppercase}
 .wheel-section h2,.time-section h2,.final h2{font:400 clamp(48px,7vw,76px) 'Brush Script MT',cursive;margin:12px 0 8px;color:#eee8ff}
@@ -71,7 +79,6 @@
 .prize-list a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:10px;color:#dcd6f7;text-decoration:none;font-size:13px;background:rgba(255,255,255,.04);border:1px solid transparent}
 .prize-list a:hover,.prize-list a.active{background:rgba(158,122,255,.24);border-color:#b895ff;color:#fff}
 .prize-list small{color:#a899e8;font-size:11px}
-/* Zaman & Final */
 .time-section{padding:90px 20px 100px;text-align:center}
 .digits{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:34px auto 25px}
 .digit{min-width:105px;padding:18px 17px;border:1px solid rgba(151,125,255,.42);border-radius:18px;background:linear-gradient(145deg,rgba(28,22,70,.82),rgba(8,15,45,.82))}
@@ -79,7 +86,6 @@
 .final{padding:50px 20px 140px;display:grid;place-items:center}
 .final-card{width:min(850px,94vw);padding:65px 8vw 75px;text-align:center;border:1px solid rgba(142,118,230,.25);border-radius:28px;background:linear-gradient(145deg,rgba(20,14,48,.72),rgba(5,9,28,.72))}
 .final p{white-space:pre-line;color:#c8cee5;font:400 20px/1.75 Georgia,serif;margin:0}
-/* Kış ayarları paneli + Noel Baba */
 #winterSettings{position:fixed;left:14px;bottom:14px;z-index:10050;width:220px;padding:14px;color:#fff;background:rgba(15,10,42,.95);border:1px solid #9c83ed;border-radius:16px;box-shadow:0 8px 30px #0009;backdrop-filter:blur(12px);font:13px Arial}
 #winterSettings button{width:100%;padding:9px;margin-bottom:10px;border:1px solid #9d86ef;border-radius:10px;background:#38245f;color:#fff}
 #winterSettings input{width:100%;accent-color:#a98aff}
@@ -226,7 +232,6 @@ backdrop.onclick=e=>{if(e.target===backdrop)backdrop.classList.remove('show');};
 document.getElementById('finalText').textContent=finalText;
 document.getElementById('openBook').onclick=()=>document.getElementById('diaryScene').scrollIntoView({behavior:'smooth'});
 
-// Şifre
 const pass=document.getElementById('pass'),err=document.getElementById('err'),gate=document.getElementById('gate'),main=document.getElementById('main');
 function tryUnlock(){
   if(pass.value.trim()==='birupoposu123'){
@@ -239,7 +244,6 @@ function tryUnlock(){
 document.getElementById('unlock').onclick=tryUnlock;
 pass.addEventListener('keydown',e=>{if(e.key==='Enter')tryUnlock();});
 
-// Sayaçlar
 const startDate=new Date('2026-06-05T00:00:00');
 function tick(){
   const now=new Date(),diff=Math.max(0,now-startDate);
@@ -253,7 +257,6 @@ function tick(){
 }
 tick();setInterval(tick,1000);
 
-// Noel Baba & Kar (0-300)
 let santaEnabled=true;
 function showVisitor(){
   if(!santaEnabled)return;
@@ -288,7 +291,6 @@ function makeSnow(amount){
 range.addEventListener('input',()=>{const a=Number(range.value);value.textContent=a;makeSnow(a);});
 makeSnow(130);
 
-// 25 Ödüllü Çark + Yan Liste + Özel Linkler
 const prizes=[
   {label:'💋 Öpücük hakkı',url:'#odul-1-opucuk'},
   {label:'🫂 Sarılma hakkı',url:'#odul-2-sarilma'},
