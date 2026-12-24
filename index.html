@@ -7,8 +7,8 @@
 <title>Sadece İkimiz ♡</title>
 <style>
 :root{--bg:#05030f;--deep:#0a0620;--purple:#8f6cff;--violet:#b895ff;--blue:#64c8ff;--ice:#dceaff;--paper:#eee5d1;--ink:#32293c}
-*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}body{margin:0;background:var(--bg);color:#fff;font-family:Georgia,'Times New Roman',serif;overflow-x:clip}button,input{font:inherit}button{cursor:pointer}
-#app{min-height:100vh;position:relative;overflow:clip;background:radial-gradient(circle at 50% 15%,rgba(111,73,255,.2),transparent 25%),radial-gradient(circle at 15% 60%,rgba(58,154,255,.11),transparent 28%),radial-gradient(circle at 85% 72%,rgba(176,73,255,.12),transparent 30%),linear-gradient(145deg,#03030b,#0b0820 45%,#03040d)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#fff;font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}button,input{font:inherit}button{cursor:pointer}
+#app{min-height:100vh;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 15%,rgba(111,73,255,.2),transparent 25%),radial-gradient(circle at 15% 60%,rgba(58,154,255,.11),transparent 28%),radial-gradient(circle at 85% 72%,rgba(176,73,255,.12),transparent 30%),linear-gradient(145deg,#03030b,#0b0820 45%,#03040d)}
 #sky{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at 50% 18%,rgba(116,91,255,.2),transparent 23%),linear-gradient(#111033,#07091e 65%,#03040d)}
 .stars{position:absolute;inset:0;opacity:.5;background-image:radial-gradient(circle,#fff 0 1px,transparent 1.6px);background-size:93px 79px}
 .moon{position:absolute;right:11%;top:8%;width:118px;height:118px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff,#e8f2ff 50%,#b7caff 100%);box-shadow:0 0 45px rgba(201,225,255,.55),0 0 110px rgba(120,91,255,.28)}
@@ -16,36 +16,33 @@
 .ground{position:absolute;left:-10%;right:-10%;bottom:-22%;height:42%;border-radius:50% 50% 0 0;background:radial-gradient(ellipse at 50% 0,rgba(226,236,255,.23),rgba(92,104,145,.14) 35%,transparent 72%);filter:blur(6px)}
 #snow,#snowFront{position:fixed;inset:0;pointer-events:none}#snow{z-index:20}#snowFront{z-index:70;overflow:hidden}
 .flake{position:absolute;border-radius:50%;background:#fff;box-shadow:0 0 10px #cfe4ff;animation:fall linear infinite}@keyframes fall{to{transform:translate3d(var(--drift),112vh,0) rotate(360deg)}}
-
-/* Dışardaki kalpler düzeltildi: ekran içinde, taşmasız ve katmanlı */
-.heart-field{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden;contain:layout style}
-.heart-field i{position:absolute;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(168,128,255,.32);font-family:Arial,sans-serif;font-style:normal;font-size:clamp(42px,7vw,108px);opacity:.45;animation:heartfloat 8s ease-in-out infinite;will-change:transform,opacity}
-.heart-field i:nth-child(1){left:4%;top:20%}
-.heart-field i:nth-child(2){right:6%;top:30%;font-size:clamp(44px,6vw,78px)}
-.heart-field i:nth-child(3){left:11%;bottom:14%;font-size:clamp(38px,5vw,64px)}
-.heart-field i:nth-child(4){right:12%;bottom:18%;font-size:clamp(56px,8vw,104px)}
-.heart-field i:nth-child(5){left:42%;top:14%;font-size:46px;opacity:.28}
-.heart-field i:nth-child(6){right:30%;bottom:9%;font-size:54px}
-.heart-field i:nth-child(7){left:46%;bottom:16%;font-size:40px}
-@keyframes heartfloat{0%,100%{transform:translateY(0) rotate(0deg);opacity:.42}50%{transform:translateY(-14px) rotate(3deg);opacity:.62}}
-
+.heart-field{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.heart-field i{position:absolute;color:transparent;-webkit-text-stroke:2px rgba(145,98,255,.25);font-family:Arial,sans-serif;font-style:normal;font-size:clamp(55px,9vw,135px);opacity:.42;animation:heartfloat 8s ease-in-out infinite}
+.heart-field i:nth-child(1){left:2%;top:22%}.heart-field i:nth-child(2){right:5%;top:34%;font-size:80px}.heart-field i:nth-child(3){left:12%;bottom:17%;font-size:65px}.heart-field i:nth-child(4){right:14%;bottom:25%;font-size:120px}.heart-field i:nth-child(5){left:43%;top:13%;font-size:48px;opacity:.25}.heart-field i:nth-child(6){right:32%;bottom:8%;font-size:58px}.heart-field i:nth-child(7){left:47%;bottom:18%;font-size:40px}
+@keyframes heartfloat{50%{transform:translateY(-16px) rotate(3deg);opacity:.58}}
 .top-lights{position:fixed;top:0;left:0;right:0;height:78px;z-index:80;pointer-events:none}.top-lights .wire{position:absolute;left:-2%;right:-2%;top:18px;height:44px;border-top:2px solid rgba(40,34,58,.9);border-radius:50%}
 .top-bulb{position:absolute;top:22px;width:12px;height:19px;border-radius:50% 50% 45% 45%;box-shadow:0 0 9px 3px currentColor,0 0 22px 5px currentColor;animation:lightPulse 1.8s ease-in-out infinite}
 .b1{left:4%;color:#c9a6ff;background:#c9a6ff}.b2{left:13%;color:#75cfff;background:#75cfff}.b3{left:22%;color:#ff9fc9;background:#ff9fc9}.b4{left:31%;color:#ffe59a;background:#ffe59a}.b5{left:40%;color:#a9f0d0;background:#a9f0d0}.b6{left:49%;color:#c9a6ff;background:#c9a6ff}.b7{left:58%;color:#75cfff;background:#75cfff}.b8{left:67%;color:#ff9fc9;background:#ff9fc9}.b9{left:76%;color:#ffe59a;background:#ffe59a}.b10{left:85%;color:#a9f0d0;background:#a9f0d0}.b11{left:92%;color:#c9a6ff;background:#c9a6ff}.b12{left:98%;color:#75cfff;background:#75cfff}
 @keyframes lightPulse{0%,100%{opacity:.65;transform:scale(.9)}50%{opacity:1;transform:scale(1.12)}}
-#gate{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 50% 18%,rgba(113,80,255,.24),transparent 27%),linear-gradient(145deg,#02030a,#0b0720 50%,#03040b);transition:opacity .8s,visibility .8s}
+
+/* Süslü Şifre Ekranı */
+#gate{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 50% 18%,rgba(130,90,255,.32),transparent 30%),radial-gradient(circle at 20% 80%,rgba(255,130,200,.14),transparent 35%),linear-gradient(145deg,#02030a,#0b0720 50%,#03040b);transition:opacity .8s,visibility .8s}
 #gate.hide{opacity:0;visibility:hidden}
-.gate-content{position:relative;z-index:2;width:min(450px,92vw);padding:42px 34px 31px;text-align:center;border:1px solid rgba(164,139,255,.4);border-radius:30px;background:linear-gradient(145deg,rgba(18,14,49,.91),rgba(5,9,29,.95));backdrop-filter:blur(18px)}
-.gate-mark{width:78px;height:78px;margin:-67px auto 17px;border:1px solid rgba(190,168,255,.75);border-radius:50%;display:grid;place-items:center;font:42px Arial;color:#e7dcff;background:radial-gradient(circle at 35% 28%,#fff,#d6c4ff 13%,#8055e8 37%,#2d1a68 75%)}
+.gate-content{position:relative;z-index:2;width:min(460px,92vw);padding:44px 34px 32px;text-align:center;border:1px solid rgba(190,162,255,.55);border-radius:30px;background:linear-gradient(145deg,rgba(24,17,62,.93),rgba(6,10,33,.96));backdrop-filter:blur(18px);box-shadow:0 24px 80px rgba(0,0,0,.78),0 0 42px rgba(154,114,255,.28)}
+.gate-sparkles{position:absolute;inset:12px;pointer-events:none;border-radius:22px;border:1px dashed rgba(215,192,255,.22)}
+.gate-ribbon{display:inline-flex;gap:8px;align-items:center;padding:5px 14px;border-radius:999px;background:rgba(166,125,255,.16);border:1px solid rgba(214,191,255,.35);color:#f3eaff;font-size:12px;letter-spacing:.12em;margin-bottom:8px}
+.gate-mark{width:78px;height:78px;margin:-67px auto 14px;border:1px solid rgba(214,194,255,.88);border-radius:50%;display:grid;place-items:center;font:42px Arial;color:#fff;background:radial-gradient(circle at 35% 28%,#fff,#e4d5ff 18%,#8c5ef5 46%,#2c1766 80%);box-shadow:0 0 28px rgba(169,129,255,.65)}
 .eyebrow{letter-spacing:.34em;font-size:11px;color:#aaa9d8;text-transform:uppercase}
-.gate-content h1{font:italic 400 clamp(58px,12vw,84px)/.95 'Brush Script MT','Segoe Script',cursive;margin:15px 0 13px;color:#f1ebff}
+.gate-content h1{font:italic 400 clamp(58px,12vw,84px)/.95 'Brush Script MT','Segoe Script',cursive;margin:12px 0 12px;color:#f7f2ff;text-shadow:0 0 24px rgba(182,138,255,.45)}
 .gate-counts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(390px,100%);margin:0 auto 20px}
-.gate-count{padding:11px 8px;border:1px solid rgba(145,125,226,.24);border-radius:15px;background:rgba(18,14,49,.48)}
-.gate-count span{display:block;color:#a98cff;font-size:17px}.gate-count b{display:block;margin-top:3px;color:#ddd8f6;font-size:13px;font-weight:500}.gate-count small{display:block;margin-top:5px;color:#817ba5;font-size:8px;letter-spacing:.16em}
-.password-wrap{width:min(350px,100%);margin:auto}.password-wrap input{width:100%;padding:15px 18px;border-radius:14px;border:1px solid rgba(145,125,226,.42);background:rgba(2,5,17,.78);color:#fff;text-align:center;font-size:17px;outline:none}
+.gate-count{padding:11px 8px;border:1px solid rgba(162,138,255,.34);border-radius:15px;background:rgba(22,16,58,.62)}
+.gate-count span{display:block;color:#c2a9ff;font-size:17px}.gate-count b{display:block;margin-top:3px;color:#ece8ff;font-size:13px;font-weight:500}.gate-count small{display:block;margin-top:5px;color:#938cb8;font-size:8px;letter-spacing:.16em}
+.password-wrap{position:relative;width:min(350px,100%);margin:auto}.password-wrap input{width:100%;padding:15px 46px 15px 18px;border-radius:14px;border:1px solid rgba(173,146,255,.55);background:rgba(4,7,22,.85);color:#fff;text-align:center;font-size:17px;outline:none;box-shadow:inset 0 0 18px rgba(130,92,255,.2)}.password-wrap input:focus{border-color:#e0c9ff;box-shadow:0 0 18px rgba(177,134,255,.4)}
+.eye-btn{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:none;background:transparent;color:#d6c4ff;font-size:16px;padding:6px}
 .password-wrap input.bad{animation:shake .35s}@keyframes shake{25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
-.primary{margin-top:18px;padding:14px 28px;border-radius:14px;border:1px solid #9e8aff;color:#fff;background:linear-gradient(135deg,#6542c4,#2c3f94 58%,#17234d);font-size:17px}
-.err{height:20px;color:#bfaeff;font-size:14px;margin-top:8px}
+.primary{margin-top:18px;padding:14px 28px;border-radius:14px;border:1px solid #b5a3ff;color:#fff;background:linear-gradient(135deg,#784ce0,#3648a8 58%,#1b2759);font-size:17px;box-shadow:0 10px 26px rgba(98,64,204,.35)}
+.err{height:20px;color:#d3c3ff;font-size:14px;margin-top:8px}
+
 #main{display:none;position:relative;z-index:3}#main.visible{display:block;animation:appear 1s ease}@keyframes appear{from{opacity:0}to{opacity:1}}
 #intro{min-height:100vh;display:grid;place-items:center;position:relative;padding:80px 20px 90px;text-align:center}
 .introtext h2{font:italic 400 clamp(72px,11vw,150px)/.85 'Brush Script MT','Segoe Script',cursive;margin:17px 0;color:#f0eaff}.introtext h2 span{color:#ad8cff}
@@ -57,14 +54,16 @@
 .book-wrap{width:min(1100px,96vw);perspective:1800px}
 .book{position:relative;min-height:680px;padding:36px;border-radius:24px 30px 28px 20px;background:linear-gradient(110deg,#09051d,#241452 17%,#38216f 36%,#20184d 60%,#11143a 82%,#07091d);border:8px solid #0b0720;box-shadow:0 55px 110px rgba(0,0,0,.92),0 0 0 2px #7764c8}
 .paper{position:relative;z-index:5;margin:13px 5px 5px 15px;min-height:600px;border-radius:8px 18px 18px 7px;background:var(--paper);overflow:hidden}
-.paper-inner{position:relative;min-height:600px;padding:48px clamp(52px,10vw,130px) 58px;color:var(--ink)}
-.chapter-number{position:absolute;top:31px;left:43px;font:700 12px/1 Georgia;color:#7b68aa;letter-spacing:.18em}
-.chapter{text-align:center;margin:0 0 18px;font:400 clamp(38px,5vw,52px)/1 'Brush Script MT',cursive;color:#57428e}
-.text{font:400 18px/1.62 Georgia,serif;color:#382d3e}.text p{margin:0 0 16px}
-.photo{position:absolute;z-index:7;width:122px;margin:0;cursor:pointer}.photo img{display:block;width:100%;height:145px;object-fit:cover;padding:7px;background:#eee5d1;border:1px solid rgba(84,63,111,.28)}
+/* Mektup/günlük yazısının kağıda tam oturması */
+.paper-inner{position:relative;min-height:600px;padding:52px clamp(68px,11vw,156px) 62px;color:var(--ink);background:repeating-linear-gradient(to bottom,transparent 0 38px,rgba(116,92,158,.14) 38px 39px);background-origin:content-box}
+.chapter-number{position:absolute;top:28px;left:43px;font:700 12px/1 Georgia;color:#7b68aa;letter-spacing:.18em}
+.chapter{text-align:center;margin:0 0 22px;font:400 clamp(38px,5vw,52px)/1 'Brush Script MT',cursive;color:#57428e}
+.text{max-width:58ch;margin:0 auto;font:400 clamp(17px,1.5vw,19px)/1.72 Georgia,serif;color:#382d3e;overflow-wrap:anywhere}.text p{margin:0 0 18px;text-indent:1.1em}
+.photo{position:absolute;z-index:7;width:118px;margin:0;cursor:pointer}.photo img{display:block;width:100%;height:140px;object-fit:cover;padding:7px;background:#eee5d1;border:1px solid rgba(84,63,111,.28);box-shadow:0 8px 20px rgba(45,25,68,.18)}
 .p1{left:7px;top:115px;transform:rotate(-7deg)}.p2{right:7px;top:155px;transform:rotate(7deg)}.p3{left:5px;bottom:90px;transform:rotate(5deg)}.p4{right:4px;bottom:52px;transform:rotate(-6deg)}
 .book-controls{display:flex;align-items:center;justify-content:center;gap:28px;margin:22px auto 0}
 .nav{width:48px;height:42px;border-radius:13px;border:1px solid #8171ce;background:linear-gradient(135deg,#3c2c83,#18285b);color:#fff;font-size:24px}
+/* Çark + Yan Liste */
 .wheel-section{position:relative;z-index:10;padding:80px 20px 90px;text-align:center}
 .section-kicker{font-size:11px;letter-spacing:.38em;color:#9185ca;text-transform:uppercase}
 .wheel-section h2,.time-section h2,.final h2{font:400 clamp(48px,7vw,76px) 'Brush Script MT',cursive;margin:12px 0 8px;color:#eee8ff}
@@ -79,6 +78,7 @@
 .prize-list a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:10px;color:#dcd6f7;text-decoration:none;font-size:13px;background:rgba(255,255,255,.04);border:1px solid transparent}
 .prize-list a:hover,.prize-list a.active{background:rgba(158,122,255,.24);border-color:#b895ff;color:#fff}
 .prize-list small{color:#a899e8;font-size:11px}
+/* Zaman & Final */
 .time-section{padding:90px 20px 100px;text-align:center}
 .digits{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:34px auto 25px}
 .digit{min-width:105px;padding:18px 17px;border:1px solid rgba(151,125,255,.42);border-radius:18px;background:linear-gradient(145deg,rgba(28,22,70,.82),rgba(8,15,45,.82))}
@@ -86,6 +86,7 @@
 .final{padding:50px 20px 140px;display:grid;place-items:center}
 .final-card{width:min(850px,94vw);padding:65px 8vw 75px;text-align:center;border:1px solid rgba(142,118,230,.25);border-radius:28px;background:linear-gradient(145deg,rgba(20,14,48,.72),rgba(5,9,28,.72))}
 .final p{white-space:pre-line;color:#c8cee5;font:400 20px/1.75 Georgia,serif;margin:0}
+/* Kış ayarları paneli + Noel Baba */
 #winterSettings{position:fixed;left:14px;bottom:14px;z-index:10050;width:220px;padding:14px;color:#fff;background:rgba(15,10,42,.95);border:1px solid #9c83ed;border-radius:16px;box-shadow:0 8px 30px #0009;backdrop-filter:blur(12px);font:13px Arial}
 #winterSettings button{width:100%;padding:9px;margin-bottom:10px;border:1px solid #9d86ef;border-radius:10px;background:#38245f;color:#fff}
 #winterSettings input{width:100%;accent-color:#a98aff}
@@ -96,7 +97,7 @@
 .santa{font-size:90px}.reindeer{font-size:44px;letter-spacing:5px}.visitor-text{margin-top:15px;color:#ddd6ff;font:26px 'Brush Script MT',cursive}
 .backdrop{position:fixed;inset:0;z-index:10060;display:none;place-items:center;background:rgba(2,2,10,.86)}.backdrop.show{display:grid}.backdrop img{max-width:85vw;max-height:82vh}
 #closePhoto{position:absolute;right:24px;top:20px;width:44px;height:44px;border-radius:50%;border:1px solid #8d7be1;background:#16113b;color:#fff;font-size:28px}
-@media(max-width:760px){.wheel-layout{grid-template-columns:1fr}.wheel-legend{max-height:280px}.paper-inner{padding:44px 28px}.photo{width:76px}.photo img{height:92px}#winterSettings{left:8px;bottom:8px;width:175px;padding:10px}}
+@media(max-width:760px){.wheel-layout{grid-template-columns:1fr}.wheel-legend{max-height:280px}.paper-inner{padding:48px 32px 54px}.text{text-indent:0}.photo{width:76px}.photo img{height:92px}#winterSettings{left:8px;bottom:8px;width:175px;padding:10px}}
 </style>
 </head>
 <body>
@@ -108,7 +109,9 @@
 
   <div id="gate">
     <div class="gate-content">
+      <div class="gate-sparkles" aria-hidden="true"></div>
       <div class="gate-mark">♡</div>
+      <div class="gate-ribbon">✦ Kış Mühürü · Özel Giriş ✦</div>
       <div class="eyebrow">2026 · 2027 · BİZE AİT</div>
       <h1>Sadece İkimiz</h1>
       <p>Bazı hikâyeler anlatılmaz.<br><strong>Sayfaları çevrilerek hatırlanır.</strong></p>
@@ -116,7 +119,10 @@
         <div class="gate-count"><span>♡</span><b id="gateRel">0 gün · 0 saat · 0 dakika · 0 saniye</b><small>BİZİM HİKÂYEMİZ</small></div>
         <div class="gate-count"><span>✦</span><b id="gateNY">0 gün · 0 saat · 0 dakika · 0 saniye</b><small>YILBAŞINA KALAN</small></div>
       </div>
-      <div class="password-wrap"><input id="pass" type="password" placeholder="günlüğün anahtarı" autocomplete="off"></div>
+      <div class="password-wrap">
+        <input id="pass" type="password" placeholder="günlüğün anahtarı" autocomplete="off">
+        <button id="togglePass" class="eye-btn" type="button" aria-label="Şifreyi göster">👁</button>
+      </div>
       <button id="unlock" class="primary" type="button">Günlüğü Aç <b>♡</b></button>
       <div id="err" class="err"></div>
     </div>
@@ -232,7 +238,13 @@ backdrop.onclick=e=>{if(e.target===backdrop)backdrop.classList.remove('show');};
 document.getElementById('finalText').textContent=finalText;
 document.getElementById('openBook').onclick=()=>document.getElementById('diaryScene').scrollIntoView({behavior:'smooth'});
 
-const pass=document.getElementById('pass'),err=document.getElementById('err'),gate=document.getElementById('gate'),main=document.getElementById('main');
+// Şifre
+const pass=document.getElementById('pass'),togglePass=document.getElementById('togglePass'),err=document.getElementById('err'),gate=document.getElementById('gate'),main=document.getElementById('main');
+togglePass.onclick=()=>{
+  const show=pass.type==='password';
+  pass.type=show?'text':'password';
+  togglePass.textContent=show?'🙈':'👁';
+};
 function tryUnlock(){
   if(pass.value.trim()==='birupoposu123'){
     gate.classList.add('hide');main.classList.add('visible');showVisitor();
@@ -244,6 +256,7 @@ function tryUnlock(){
 document.getElementById('unlock').onclick=tryUnlock;
 pass.addEventListener('keydown',e=>{if(e.key==='Enter')tryUnlock();});
 
+// Sayaçlar
 const startDate=new Date('2026-06-05T00:00:00');
 function tick(){
   const now=new Date(),diff=Math.max(0,now-startDate);
@@ -257,6 +270,7 @@ function tick(){
 }
 tick();setInterval(tick,1000);
 
+// Noel Baba & Kar (0-300)
 let santaEnabled=true;
 function showVisitor(){
   if(!santaEnabled)return;
@@ -291,6 +305,7 @@ function makeSnow(amount){
 range.addEventListener('input',()=>{const a=Number(range.value);value.textContent=a;makeSnow(a);});
 makeSnow(130);
 
+// 25 Ödüllü Çark + Yan Liste + Özel Linkler
 const prizes=[
   {label:'💋 Öpücük hakkı',url:'#odul-1-opucuk'},
   {label:'🫂 Sarılma hakkı',url:'#odul-2-sarilma'},
